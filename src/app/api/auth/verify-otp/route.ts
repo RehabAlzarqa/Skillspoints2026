@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     // Check if a user exists with this email.
 
     // Find the OTP related to the password reset request.
-    const storedOtp = await prisma.otp.findUnique({
+    const storedOtp = await prisma.oTP.findUnique({
       where: { email },
     });
 
@@ -90,7 +90,7 @@ export async function POST(req: NextRequest) {
 
     // Increase the attempt count if the OTP is incorrect.
     if (!otpMatches) {
-      await prisma.otp.update({
+      await prisma.oTP.update({
         where: { email },
         data: {
           attemptCount: {
