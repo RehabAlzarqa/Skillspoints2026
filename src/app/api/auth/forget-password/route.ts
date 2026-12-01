@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
 
     // insert -> create or put smth
     // upsert -> insert + update
-    await prisma.oTP.upsert({
+    await prisma.otp.upsert({
       where: {
         email: userExist.email,
       },
