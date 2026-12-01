@@ -1,6 +1,5 @@
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
-import { randomBytes } from "node:crypto";
 import bcrypt from "bcrypt";
 
 // Create the controller function.
@@ -47,7 +46,7 @@ export async function POST(req: NextRequest) {
     // Check if a user exists with this email.
 
     // Find the OTP related to the password reset request.
-    const storedOtp = await prisma.oTP.findUnique({
+    const storedOtp = await prisma.otp.findUnique({
       where: { email },
     });
 
@@ -90,7 +89,7 @@ export async function POST(req: NextRequest) {
 
     // Increase the attempt count if the OTP is incorrect.
     if (!otpMatches) {
-      await prisma.oTP.update({
+      await prisma.otp.update({
         where: { email },
         data: {
           attemptCount: {
@@ -106,8 +105,10 @@ export async function POST(req: NextRequest) {
     }
     // Increase the attempt count if the OTP is incorrect.
 
-    // Generate a temporary reset token.
-    // Generate a temporary reset token.
+    return NextResponse.json(
+      { msg: "Password reset is not available yet. Please try again later.", error: true },
+      { status: 501 },
+    );
   } catch (error) {
     console.error("OTP verification error:", error);
 

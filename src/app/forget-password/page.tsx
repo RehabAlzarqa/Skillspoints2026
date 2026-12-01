@@ -29,6 +29,7 @@ const ForgetPssword = () => {
         });
         const data = await response.json();
         if (response.ok) {
+          sessionStorage.setItem("passwordResetEmail", email.trim().toLowerCase());
           toast.success(data.msg);
           router.push("/verify-otp");
         } else {

@@ -12,26 +12,28 @@ const VerifyForgetPassword = () => {
   const router = useRouter();
   const form = useFormik({
     initialValues: {
-      email: "",
       otpCode: "",
     },
     validationSchema: object({
-      email: string()
-        .required("Email is required")
-        .email("Enter a valid email address"),
       otpCode: string()
         .required("Enter the verification code")
         .matches(/^[0-9]{6}$/, "Enter exactly 6 digits"),
     }),
     onSubmit: async (values) => {
       try {
-        const email = values.email; // connect the page to forget-password api
-        const response = await fetch("/api/auth/forget-password", {
+        const email = sessionStorage.getItem("passwordResetEmail");
+        if (!email) {
+          toast.error("Please request a verification code first.");
+          router.push("/forget-password");
+          return;
+        }
+        // connect the page to forget-password api
+        const response = await fetch("/api/auth/verify-otp", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, otpCode: values.otpCode }),
         });
         const data = await response.json();
         if (response.ok) {
@@ -96,17 +98,32 @@ const VerifyForgetPassword = () => {
               placeholder="000000"
               value={form.values.otpCode}
               onChange={form.handleChange}
+              onBlur={form.handleBlur}
               data-error={Boolean(form.errors.otpCode)}
               className="h-14 w-full rounded-xl border border-[#D8E1EF] bg-white px-4 text-center text-2xl tracking-[0.4em] outline-none transition placeholder:text-[#A2AEC0] focus:border-[#4788F9] focus:ring-2 focus:ring-[#4788F9]/25
                data-[error=true]:border-red-500"
             />
+            {form.touched.otpCode && form.errors.otpCode && (
+              <p className="mt-2 text-sm text-red-500">{form.errors.otpCode}</p>
+            )}
           </div>
 
           <button
             type="submit"
+            disabled={form.isSubmitting}
             className="h-12 w-full rounded-xl bg-[#4788F9] font-semibold text-white transition hover:bg-[#3677E8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4788F9]"
           >
-            Verify code
+            {form.isSubmitting ? (
+              <span className="inline-flex items-baseline gap-2">
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+                />
+                Loading...
+              </span>
+            ) : (
+              "submit"
+            )}{" "}
           </button>
         </form>
 
