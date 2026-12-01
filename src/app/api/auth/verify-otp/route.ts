@@ -1,6 +1,5 @@
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
-import { randomBytes } from "node:crypto";
 import bcrypt from "bcrypt";
 
 // Create the controller function.
@@ -106,8 +105,10 @@ export async function POST(req: NextRequest) {
     }
     // Increase the attempt count if the OTP is incorrect.
 
-    // Generate a temporary reset token.
-    // Generate a temporary reset token.
+    return NextResponse.json(
+      { msg: "Password reset is not available yet. Please try again later.", error: true },
+      { status: 501 },
+    );
   } catch (error) {
     console.error("OTP verification error:", error);
 
