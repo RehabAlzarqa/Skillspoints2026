@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcrypt";
+import { randomBytes } from "node:crypto";
 
 // Create the controller function.
 // Read the email address and OTP from the request body.
@@ -11,7 +12,7 @@ import bcrypt from "bcrypt";
 // Check whether the OTP is correct.
 // Increase the attempt count if the OTP is incorrect.
 // Generate a temporary reset token.
-
+// Set the reset token and its expiry in the database.
 export async function POST(req: NextRequest) {
   try {
     // Read the email address and OTP from the request body.
@@ -105,9 +106,40 @@ export async function POST(req: NextRequest) {
     }
     // Increase the attempt count if the OTP is incorrect.
 
+    // Generate a temporary reset token.
+    const resetToken = randomBytes(32).toString("hex");
+
+    // Generate a temporary reset token.
+
+    // Set the reset token and its expiry in the database.
+    const resetTokenExpiry = new Date(Date.now() + 10 * 60 * 1000);
+    // Set the reset token and its expiry in the database.
+
+    await prisma.passwordResetToken.upsert({
+      where: { userId: userExist.idUser },
+      update: {
+        token: resetToken,
+        expiresAt: resetTokenExpiry,
+      },
+      create: {
+        userId: userExist.idUser,
+        token: resetToken,
+        expiresAt: resetTokenExpiry,
+      },
+    });
+
+    await prisma.otp.delete({
+      where: { email },
+    });
+
     return NextResponse.json(
-      { msg: "Password reset is not available yet. Please try again later.", error: true },
-      { status: 501 },
+      {
+        msg: "OTP verified successfully",
+        resetToken,
+      },
+      {
+        status: 200,
+      },
     );
   } catch (error) {
     console.error("OTP verification error:", error);
