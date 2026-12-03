@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/rules-of-hooks */
 "use client";
 
 import { useFormik } from "formik";
@@ -6,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { number, object, string } from "yup";
+import { object, string } from "yup";
 
 const VerifyForgetPassword = () => {
   const router = useRouter();
@@ -38,6 +37,7 @@ const VerifyForgetPassword = () => {
         const data = await response.json();
         if (response.ok) {
           toast.success(data.msg);
+          sessionStorage.setItem("passwordResetToken", data.resetToken);
           router.push("/reset-password");
         } else {
           toast.error(data.msg);
