@@ -14,8 +14,8 @@ model User {
   totalPoints        Int                 @default(0)
   createdAt          DateTime            @default(now())
   idUser             Int                 @id @default(autoincrement())
-  firstName          String?
-  lastName           String?
+  firstName          String
+  lastName           String
   jobTitle           String?
   profilePicture     String?
   profilePictureUrl  String?
