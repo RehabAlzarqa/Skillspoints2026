@@ -22,6 +22,14 @@ export default function ResetPasswordPage() {
     }),
     onSubmit: async (values) => {
       try {
+        // Get the reset token saved after OTP verification.
+        const resetToken = sessionStorage.getItem("passwordResetToken");
+
+        if (!resetToken) {
+          toast.error("Invalid password reset request.");
+          return;
+        }
+        // Get the reset token saved after OTP verification.
         const response = await fetch("/api/auth/reset-password", {
           method: "POST",
           headers: {
