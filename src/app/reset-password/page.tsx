@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useFormik } from "formik";
 import { object, ref, string } from "yup";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export default function ResetPasswordPage() {
+  const router = useRouter();
   const form = useFormik({
     initialValues: {
       password: "",
@@ -29,21 +31,23 @@ export default function ResetPasswordPage() {
           toast.error("Invalid password reset request.");
           return;
         }
-        // Get the reset token saved after OTP verification.
-        const response = await fetch("/api/auth/reset-password", {
+        const response = await fetch("/api/auth/password-reset", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            password: values.password,
-            confirmPassword: values.confirmPassword,
+            newPassword: values.password,
+            resetToken: resetToken,
           }),
         });
 
         const data = await response.json();
         if (response.ok) {
           toast.success(data.msg);
+          sessionStorage.removeItem("passwordResetToken");
+          sessionStorage.removeItem("passwordResetEmail");
+          router.push("/signin");
         } else {
           toast.error(data.msg);
         }
