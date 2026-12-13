@@ -147,27 +147,25 @@ const Page = () => {
           >
             {fields.map((field) => {
               return (
-                <>
-                  <div key={field.fieldName} className="flex flex-col gap-1">
-                    <label
-                      htmlFor={field.fieldName}
-                      className="text-sm font-semibold "
-                    >
-                      {field.label}
-                    </label>
+                <div key={field.fieldName} className="flex flex-col gap-1">
+                  <label
+                    htmlFor={field.fieldName}
+                    className="text-sm font-semibold "
+                  >
+                    {field.label}
+                  </label>
 
-                    <input
-                      {...form.getFieldProps(field.fieldName)}
-                      id={field.fieldName}
-                      type={field.type}
-                      placeholder={field.placeholder}
-                      autoComplete={field.autoComplete}
-                      data-error={Boolean(field.error)}
-                      className="border border-gray-300 data-[error=true]:border-red-500 rounded-2xl p-2"
-                    />
-                  </div>
+                  <input
+                    {...form.getFieldProps(field.fieldName)}
+                    id={field.fieldName}
+                    type={field.type}
+                    placeholder={field.placeholder}
+                    autoComplete={field.autoComplete}
+                    data-error={Boolean(field.error)}
+                    className="border border-gray-300 data-[error=true]:border-red-500 rounded-2xl p-2"
+                  />
                   <span className="text-sm text-red-500">{field.error}</span>
-                </>
+                </div>
               );
             })}
 
