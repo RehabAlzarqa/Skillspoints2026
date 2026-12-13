@@ -84,12 +84,6 @@ model MyRewards {
   @@index([userId])
 }
 
-model Token {
-  userId    Int      @id
-  token     String   @unique
-  expiresAt DateTime @db.Timestamptz(6)
-}
-
 model PasswordResetToken {
   userId    Int      @id
   token     String   @unique
