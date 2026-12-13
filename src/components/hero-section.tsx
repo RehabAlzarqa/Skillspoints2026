@@ -11,7 +11,7 @@ export const HeroSection: React.FC = () => {
           {/* Left Column: Copy & Actions */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-              Learn . Share .Grow
+              Learn. Share. Grow.
             </h1>
 
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
@@ -19,37 +19,17 @@ export const HeroSection: React.FC = () => {
               share knowledge, learn new skills, and earn rewards.
             </p>
 
-            {/* Buttons with subtle indicator arrows underneath */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
-              {/* Get Started Button */}
-              <div className="flex flex-col items-center">
-                <Button
-                  href="/signup"
-                  variant="primary"
-                  size="md"
-                  className="w-40 sm:w-48 py-3 text-base shadow-sm"
-                >
-                  Get started
-                </Button>
-                <span className="text-blue-300 text-sm mt-1 select-none flex items-center justify-center opacity-60">
-                  <ArrowRight className="w-4 h-4 text-blue-300" />
-                </span>
-              </div>
-
-              {/* Log In Button */}
-              <div className="flex flex-col items-center">
-                <Button
-                  href="/signin"
-                  variant="outline"
-                  size="md"
-                  className="w-40 sm:w-48 py-3 text-base"
-                >
-                  Log in
-                </Button>
-                <span className="text-blue-300 text-sm mt-1 select-none flex items-center justify-center opacity-60">
-                  <ArrowRight className="w-4 h-4 text-blue-300" />
-                </span>
-              </div>
+            {/* Primary call to action */}
+            <div className="pt-2">
+              <Button
+                href="/signup"
+                variant="primary"
+                size="md"
+                className="w-full sm:w-auto py-3 text-base shadow-sm"
+                icon={<ArrowRight className="w-5 h-5" aria-hidden="true" />}
+              >
+                Get started
+              </Button>
             </div>
           </div>
 
