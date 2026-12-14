@@ -1,30 +1,22 @@
 import React from "react";
-import Image from "next/image";
+import type { LucideIcon } from "lucide-react";
 
 export interface StepCardProps {
-  iconSrc: string;
-  iconAlt: string;
+  icon: LucideIcon;
   title: string;
   description: string;
 }
 
 export const StepCard: React.FC<StepCardProps> = ({
-  iconSrc,
-  iconAlt,
+  icon: Icon,
   title,
   description,
 }) => {
   return (
-    <div className="bg-white rounded-2xl border border-slate-100 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] p-6 lg:p-7 flex items-center gap-4 sm:gap-5 transition-transform duration-200 hover:-translate-y-0.5">
-      {/* Icon with light bordered box */}
-      <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl border border-slate-200/90 flex items-center justify-center shrink-0 p-2 bg-slate-50/40">
-        <Image
-          src={iconSrc}
-          alt={iconAlt}
-          width={56}
-          height={56}
-          className="w-full h-full object-contain"
-        />
+    <div className="h-full bg-white rounded-2xl border border-slate-100 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.06)] p-6 lg:p-7 flex flex-row md:flex-col lg:flex-row items-center md:items-start lg:items-center gap-4 sm:gap-5 transition-transform duration-200 hover:-translate-y-0.5">
+      {/* Icon in a light brand-tinted box */}
+      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#EEF5FD] border border-[#E1EDFA] flex items-center justify-center shrink-0">
+        <Icon className="w-7 h-7 sm:w-8 sm:h-8 text-[#3B82F6]" aria-hidden="true" />
       </div>
 
       {/* Content */}
@@ -32,9 +24,7 @@ export const StepCard: React.FC<StepCardProps> = ({
         <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-1 tracking-tight">
           {title}
         </h3>
-        <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
-          {description}
-        </p>
+        <p className="text-sm text-slate-500 leading-relaxed">{description}</p>
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 import React from "react";
 import Header from "@/components/header";
 import HeroSection from "@/components/hero-section";
-import CtaBanner from "@/components/cta-banner";
+import StepsSection from "@/components/steps-section";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -15,8 +15,8 @@ export default function Home() {
         {/* Hero Section */}
         <HeroSection />
 
-        {/* CTA Section */}
-        <CtaBanner />
+        {/* Feature Cards */}
+        <StepsSection />
       </main>
 
       {/* Footer */}

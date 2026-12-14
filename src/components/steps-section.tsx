@@ -1,39 +1,31 @@
 import React from "react";
+import { GraduationCap, Users, Gift } from "lucide-react";
 import StepCard, { StepCardProps } from "./step-card";
 
-const stepsData: StepCardProps[] = [
+const featuresData: StepCardProps[] = [
   {
-    iconSrc: "/images/icon-learn.png",
-    iconAlt: "Learn Icon",
-    title: "Learn",
-    description: "Explore short courses created by your colleagues.",
+    icon: GraduationCap,
+    title: "Learn new skills",
+    description: "Explore short and practical micro-courses.",
   },
   {
-    iconSrc: "/images/icon-share.png",
-    iconAlt: "Share Icon",
-    title: "Share",
-    description: "Create a micro-course and share your expertise.",
+    icon: Users,
+    title: "Share knowledge",
+    description: "Share your expertise with colleagues.",
   },
   {
-    iconSrc: "/images/icon-rewards.png",
-    iconAlt: "Earn Rewards Icon",
+    icon: Gift,
     title: "Earn rewards",
-    description: "Complete courses, earn points, and unlock rewards.",
+    description: "Collect points and earn rewards as you learn.",
   },
 ];
 
 export const StepsSection: React.FC = () => {
   return (
-    <section className="w-full my-12 sm:my-16">
-      {/* Section Title */}
-      <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 text-center tracking-tight mb-8 sm:mb-12">
-        One platform. Three simple steps.
-      </h2>
-
-      {/* Steps Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-6">
-        {stepsData.map((step) => (
-          <StepCard key={step.title} {...step} />
+    <section aria-label="Platform features" className="w-full my-8 sm:my-12">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+        {featuresData.map((feature) => (
+          <StepCard key={feature.title} {...feature} />
         ))}
       </div>
     </section>
