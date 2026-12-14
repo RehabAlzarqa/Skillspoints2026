@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
           error: false,
           msg: "If an account exists, an OTP code has been sent. Please check your email.",
         },
-        { status: 404 },
+        { status: 200 },
       );
     }
     // نولّد كود OTP عشوائيًا وآمنًا.
@@ -94,10 +94,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error: false,
-        msg: "An OTP code has been sent to your gmail.",
+        msg: "If an account exists, an OTP code has been sent. Please check your email.",
       },
       {
-        status: 201,
+        status: 200,
       },
     );
     // Return a success message.
