@@ -62,6 +62,17 @@ export async function POST(request: NextRequest) {
     const token = jwt.sign({ userId: userExistes.idUser }, JWT_SECRET, {
       expiresIn: "1h",
     });
+    const tokenExpiry = new Date(Date.now() + 60 * 60 * 1000);
+    await prisma.token.upsert({
+      where: { userId: userExistes.idUser },
+      update: { token: token, expiresAt: tokenExpiry },
+      create: {
+        userId: userExistes.idUser,
+        token: token,
+        expiresAt: tokenExpiry,
+      },
+    });
+
     const response = NextResponse.json({ msg: "Login successful" });
     response.cookies.set("token", token, {
       httpOnly: true,
@@ -72,6 +83,8 @@ export async function POST(request: NextRequest) {
     });
     return response;
   } catch (error) {
+      console.error("Signin error:", error);
+
     return NextResponse.json(
       { msg: "An error occurred during login" },
       { status: 500 },
