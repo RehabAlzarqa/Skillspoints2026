@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "outline";
+  variant?: "primary" | "outline" | "yellow" | "orange";
   size?: "sm" | "md" | "lg";
   href?: string;
   icon?: React.ReactNode;
@@ -20,7 +20,7 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    "inline-flex items-center justify-center font-semibold transition-all duration-200 cursor-pointer select-none rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2";
+    "inline-flex items-center justify-center font-semibold transition-all duration-200 cursor-pointer select-none rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 whitespace-nowrap";
 
   const sizeStyles = {
     sm: "px-4 py-1.5 text-sm",
@@ -33,6 +33,10 @@ export const Button: React.FC<ButtonProps> = ({
       "bg-[#3B82F6] hover:bg-[#2563EB] text-white shadow-sm active:scale-[0.99]",
     outline:
       "bg-white border-2 border-[#3B82F6] text-[#3B82F6] hover:bg-blue-50/70 active:scale-[0.99]",
+    yellow:
+      "bg-[#FDE68A] hover:bg-[#FCD34D] text-[#71420B] shadow-sm active:scale-[0.99]",
+    orange:
+      "bg-[#F97316] hover:bg-[#EA580C] text-white shadow-sm active:scale-[0.99]",
   };
 
   const combinedStyles = `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
