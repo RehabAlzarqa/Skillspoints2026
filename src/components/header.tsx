@@ -10,7 +10,7 @@ export const Header: React.FC = () => {
         {/* Brand Logo */}
         <Link href="/" className="flex items-center group">
           <Image
-            src="/images/logo.png"
+            src="/images/Logo.png"
             alt="SkillsPoints Logo"
             width={60}
             height={60}

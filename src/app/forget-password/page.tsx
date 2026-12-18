@@ -56,7 +56,7 @@ const ForgetPssword = () => {
         <div className=" w-full max-w-[500px] rounded-[32px] bg-white p-4 shadow-[0_18px_50px_rgba(7,27,61,0.08)] m:grid-cols-[1.08fr_0.92fr]- lg:p-6">
           <div className="bg-blue-600- flex justify-center items-center">
             <img
-              src="images/Logo.png"
+              src="/images/Logo.png"
               alt="LogoAuth"
               width={100}
               height={100}
