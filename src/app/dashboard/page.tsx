@@ -1,10 +1,17 @@
 import Btn from "@/components/btn";
+import { getSession } from "@/lib/session";
 import Image from "next/image";
+import { redirect } from "next/navigation";
 
 import React from "react";
 
-export default function DashboardPage() {
-  // Temporary data for the demo. Later, it will come from the database.
+export default async function DashboardPage() {
+  // 1. Ask getSession() who the user is
+  const user =  await getSession()
+    // 2. No user → go to the signin page
+
+  if (!user)
+     redirect("/signin")
   const courses = [
     {
       id: 1,
@@ -42,7 +49,7 @@ export default function DashboardPage() {
             height={40}
             className="h-10 w-10 rounded-full"
           />
-          <p className="font-medium">Karim</p>
+          <p className="font-medium">{user.firstName}</p>
           <button className="text-gray-500 hover:text-gray-900">Log out</button>
         </div>
       </header>{" "}
