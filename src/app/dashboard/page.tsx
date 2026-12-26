@@ -7,11 +7,11 @@ import React from "react";
 
 export default async function DashboardPage() {
   // 1. Ask getSession() who the user is
-  const user =  await getSession()
-    // 2. No user → go to the signin page
+  const user = await getSession()
+  // 2. No user → go to the signin page
 
   if (!user)
-     redirect("/signin")
+    redirect("/signin")
   const courses = [
     {
       id: 1,
@@ -64,7 +64,7 @@ export default async function DashboardPage() {
             </p>
           </div>
           {/* Right: action buttons */}
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <Btn variant="yellow">My points</Btn>
             <Btn variant="orange">Rewards</Btn>
             <Btn variant="primary">Create a course</Btn>
