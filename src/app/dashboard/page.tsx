@@ -58,7 +58,7 @@ export default async function DashboardPage() {
           {" "}
           {/* Left: welcome text */}
           <div>
-            <h1 className="text-5xl font-bold">Hi Karim! 👋</h1>
+            <h1 className="text-5xl font-bold">Hi {user.firstName} 👋</h1>
             <p className="mt-6 text-xl text-gray-600">
               Keep learning, share your knowledge, and earn rewards.
             </p>
