@@ -7,11 +7,11 @@ import React from "react";
 
 export default async function DashboardPage() {
   // 1. Ask getSession() who the user is
-  const user =  await getSession()
-    // 2. No user → go to the signin page
+  const user = await getSession()
+  // 2. No user → go to the signin page
 
   if (!user)
-     redirect("/signin")
+    redirect("/signin")
   const courses = [
     {
       id: 1,
@@ -58,13 +58,13 @@ export default async function DashboardPage() {
           {" "}
           {/* Left: welcome text */}
           <div>
-            <h1 className="text-5xl font-bold">Hi Karim! 👋</h1>
+            <h1 className="text-5xl font-bold">Hi {user.firstName} 👋</h1>
             <p className="mt-6 text-xl text-gray-600">
               Keep learning, share your knowledge, and earn rewards.
             </p>
           </div>
           {/* Right: action buttons */}
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-4">
             <Btn variant="yellow">My points</Btn>
             <Btn variant="orange">Rewards</Btn>
             <Btn variant="primary">Create a course</Btn>
